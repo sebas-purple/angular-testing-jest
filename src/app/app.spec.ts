@@ -16,8 +16,18 @@ describe('App', () => {
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-testing');
+
+    const h1 = compiled.querySelector("h1");
+    expect(h1?.textContent).toContain(app.title());
+  });
+
+  it("should match the snapshot", () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled).toMatchSnapshot();
   });
 });
